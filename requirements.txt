@@ -1,0 +1,19 @@
+# Core Web Framework & Production Server
+Flask==3.1.0
+gunicorn==23.0.0
+python-dotenv==1.0.1
+
+# HTTP Client for Provider-Independent Free AI APIs (Gemini, Groq, OpenRouter)
+requests==2.32.3
+
+# Safe Image Validation & Optimization for Custom Avatar Uploads
+Pillow==11.1.0
+
+# Free Neural Text-to-Speech (with automatic browser Web Speech fallback)
+edge-tts>=7.0.0
+
+# Free Live Web Search (no API key required, with Wikipedia fallback)
+ddgs>=9.0.0
+
+# Optional lightweight client for free open-source voice cloning (Gradio / HF Spaces)
+gradio_client>=1.5.0

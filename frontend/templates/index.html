@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="MY AI - Your AI. Your Voice. Your World. A personal futuristic AI assistant with customizable face avatar, voice selection, and free multi-provider AI brain." />
+  <title>{{ app_name }} — {{ tagline }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body class="mode-split">
+  <!-- Ambient Futuristic Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR (CONVERSATIONS) ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Conversation history">
+      <div class="sidebar-header">
+        <a href="/" class="brand" aria-label="MY AI Home">
+          <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="MY AI Logo" class="brand-logo" />
+          <div class="brand-text">
+            <span id="brandName" class="brand-name">{{ app_name }}</span>
+            <span class="brand-tag">{{ tagline }}</span>
+          </div>
+        </a>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" title="Close sidebar" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <button id="newChatBtn" class="btn-new-chat">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New Conversation</span>
+      </button>
+
+      <div class="sidebar-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="conversationSearch" type="search" placeholder="Search conversations..." autocomplete="off" />
+      </div>
+
+      <div class="sidebar-label">Recent Conversations</div>
+      <div id="conversationList" class="conversation-list" role="list">
+        <div class="empty-list-hint">Your conversations will appear here.</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="providerSummaryPill" class="provider-summary-pill" title="Open AI Brain settings">
+          <span class="dot"></span>
+          <span id="providerSummaryText">Checking AI brain...</span>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button id="openSettingsSidebarBtn" class="sidebar-mini-btn" title="Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+          <button id="clearAllChatsBtn" class="sidebar-mini-btn danger" title="Clear all conversations">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            <span>Clear All</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="toggleSidebarBtn" class="icon-btn" title="Toggle conversations" aria-label="Toggle conversations">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="live-badge" id="liveBadge">
+            <span class="live-dot"></span>
+            <span id="liveBadgeText">LIVE</span>
+          </div>
+          <span id="activeChatTitle" class="active-chat-title">Personal AI Humanoid</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="view-switcher" role="group" aria-label="View mode">
+            <button id="viewSplitBtn" class="view-btn active" title="Split Deck View">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16"/></svg>
+              <span>Deck</span>
+            </button>
+            <button id="viewCallBtn" class="view-btn" title="Live Humanoid Call Mode">
+              <svg viewBox="0 0 24 24"><path d="M15.6 11.6L22 7v10l-6.4-4.6z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+              <span>Live Call</span>
+            </button>
+          </div>
+          <button id="themeToggleBtn" class="icon-btn" title="Switch theme" aria-label="Switch theme">
+            <svg id="themeIconSun" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="openVoiceBtn" class="icon-btn" title="Voice Settings" aria-label="Voice Settings">
+            <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          </button>
+          <button id="openSettingsBtn" class="icon-btn" title="Open Settings" aria-label="Open Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="workspace-grid">
+        <!-- ========== AVATAR / HUMANOID STAGE ========== -->
+        <section class="avatar-stage" id="avatarStage" data-state="idle" data-style="frame" aria-label="MY AI Avatar Stage">
+          <!-- Floating Status Chips (Call Mode & Deck Mode) -->
+          <div class="stage-status-stack">
+            <div class="status-chip" id="statusChip">
+              <span class="status-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Status: <strong id="avatarStateLabel">Idle</strong></span>
+            </div>
+            <div class="status-chip secondary" id="voiceModeChip">
+              <span class="status-bars cyan" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Voice: <strong id="voiceChipLabel">Aria</strong></span>
+            </div>
+          </div>
+
+          <!-- Holographic Avatar Container -->
+          <div class="avatar-viewport-wrap">
+            <div class="holo-ring ring-outer" aria-hidden="true"></div>
+            <div class="holo-ring ring-mid" aria-hidden="true"></div>
+            <div class="holo-ring ring-pulse" aria-hidden="true"></div>
+
+            <div class="avatar-frame" id="avatarFrame">
+              <img
+                id="avatarImg"
+                src="{{ url_for('static', filename='images/default-humanoid.svg') }}"
+                alt="MY AI Visual Avatar"
+                class="avatar-img"
+              />
+              <!-- Subtle Audio-Reactive Lip/Energy Indicator Overlay -->
+              <div class="lip-sync-overlay" id="lipSyncOverlay" aria-hidden="true">
+                <span class="lip-bar"></span>
+                <span class="lip-bar"></span>
+                <span class="lip-bar"></span>
+                <span class="lip-bar"></span>
+                <span class="lip-bar"></span>
+              </div>
+              <div class="avatar-scanline" aria-hidden="true"></div>
+              <button id="quickAvatarUploadBtn" class="avatar-hover-action" title="Upload or change avatar face">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <span>Change Face</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Reactive Audio Waveform Canvas -->
+          <div class="waveform-wrap">
+            <canvas id="waveformCanvas" width="640" height="84" aria-label="Audio activity waveform"></canvas>
+          </div>
+
+          <!-- Live Caption / Subtitle Bar -->
+          <div id="captionBar" class="caption-bar">
+            <p id="captionText">“Hello! I am MY AI. Speak or type anything — I’m ready to assist you.”</p>
+          </div>
+
+          <!-- Identity transparency note -->
+          <p id="avatarIdentityNote" class="identity-note" hidden>
+            Visual avatar only — MY AI does not claim to be any real person shown in the image.
+          </p>
+
+          <!-- Interactive Call-Style Control Bar -->
+          <div class="call-controls" role="toolbar" aria-label="Voice and avatar controls">
+            <button id="stageMicBtn" class="ctrl-btn mic" title="Hold or click to speak" aria-label="Microphone">
+              <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+            </button>
+            <button id="stageUploadBtn" class="ctrl-btn" title="Upload custom face photo" aria-label="Upload custom avatar">
+              <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button id="stageMuteBtn" class="ctrl-btn" title="Mute / Unmute voice output" aria-label="Mute or unmute speaker">
+              <svg id="iconSpeakerOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="iconSpeakerOff" viewBox="0 0 24 24" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button id="stageCaptionBtn" class="ctrl-btn active" title="Toggle live captions" aria-label="Toggle captions">
+              <span class="ctrl-cc">CC</span>
+            </button>
+            <button id="stageSettingsBtn" class="ctrl-btn" title="Voice & Avatar Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+            <button id="stageStopBtn" class="ctrl-btn stop" title="Stop speaking / listening" aria-label="Stop speaking">
+              <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            </button>
+          </div>
+          <!-- Hidden file input reused by quick avatar upload -->
+          <input id="quickAvatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+        </section>
+
+        <!-- ========== INTELLIGENT CHAT PANEL ========== -->
+        <section class="chat-panel" aria-label="Chat conversation">
+          <div class="chat-toolbar">
+            <div class="chat-toolbar-info">
+              <span class="badge-chip" id="activeProviderBadge">Provider: Auto</span>
+              <span class="badge-chip subtle" id="speechSupportBadge">Voice Ready</span>
+            </div>
+            <div class="chat-toolbar-actions">
+              <button id="regenerateBtn" class="mini-action-btn" title="Regenerate last response" hidden>
+                <svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>Regenerate</span>
+              </button>
+              <button id="clearChatBtn" class="mini-action-btn" title="Clear current conversation">
+                <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Configuration notice banner (shown only if no server API key configured) -->
+          <div id="setupBanner" class="setup-banner" hidden>
+            <div class="setup-banner-text">
+              <strong>Activate MY AI’s Free Brain (₹0):</strong> Add a free API key (Gemini, Groq, or OpenRouter — no credit card) in <code>.env</code> or your hosting dashboard. Live web search still works right now!
+            </div>
+            <button id="setupBannerBtn" class="setup-banner-btn">View Setup</button>
+          </div>
+
+          <!-- Message Stream -->
+          <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+            <div id="welcomeView" class="welcome-view">
+              <div class="welcome-eyebrow">PERSONAL AI HUMANOID</div>
+              <h1 class="welcome-title">Welcome to <span id="welcomeAssistantName">MY AI</span></h1>
+              <p class="welcome-subtitle">Your AI. Your Voice. Your World. Ask me anything by voice or text — coding, science, math, career advice, current affairs, or everyday ideas.</p>
+
+              <div class="quick-prompts">
+                <button class="prompt-card" data-prompt="Write a clean Python FastAPI endpoint with input validation and explain how it works step by step.">
+                  <span class="prompt-icon">&lt;/&gt;</span>
+                  <strong>Code &amp; Debug</strong>
+                  <span>Python, Java, C++, JS, Flask, Django, FastAPI</span>
+                </button>
+                <button class="prompt-card" data-prompt="Explain how transformers and attention work in Deep Learning using a simple everyday analogy.">
+                  <span class="prompt-icon">AI</span>
+                  <strong>Explain Simply</strong>
+                  <span>AI, ML, Math, Physics, Chemistry &amp; Tech</span>
+                </button>
+                <button class="prompt-card" data-prompt="Search for the latest major breakthroughs in artificial intelligence this week." data-web="true">
+                  <span class="prompt-icon">LIVE</span>
+                  <strong>Live Web Research</strong>
+                  <span>Verified current info separated from AI memory</span>
+                </button>
+                <button class="prompt-card" data-prompt="Give me 5 common Python backend developer interview questions with crisp, impressive answers.">
+                  <span class="prompt-icon">PRO</span>
+                  <strong>Career &amp; Interviews</strong>
+                  <span>Guidance, mock Q&amp;A &amp; problem solving</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scroll to latest floating button -->
+          <button id="scrollBottomBtn" class="scroll-bottom-btn" title="Scroll to latest message" hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </button>
+
+          <!-- Composer -->
+          <div class="composer-wrap">
+            <div id="liveTranscriptBanner" class="live-transcript-banner" hidden>
+              <span class="rec-dot"></span>
+              <span id="liveTranscriptText">Listening...</span>
+            </div>
+
+            <form id="chatForm" class="composer" novalidate>
+              <textarea
+                id="messageInput"
+                rows="1"
+                placeholder="Ask MY AI anything... (Enter to send, Shift+Enter for new line)"
+                maxlength="8000"
+                aria-label="Message MY AI"
+              ></textarea>
+
+              <div class="composer-actions">
+                <button id="webSearchToggle" type="button" class="chip-toggle" title="Toggle Live Web Search (Free, no key required)" aria-pressed="false">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span>Web</span>
+                </button>
+                <button id="composerMicBtn" type="button" class="icon-circle-btn" title="Speak your question" aria-label="Voice input">
+                  <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+                </button>
+                <button id="sendBtn" type="submit" class="send-btn" title="Send message" aria-label="Send message">
+                  <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+              </div>
+            </form>
+            <div class="composer-hint">
+              <span>Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for newline · Zero-budget free AI stack</span>
+              <span id="speakingMiniControl" hidden>
+                <button id="stopSpeechInlineBtn" type="button" class="inline-stop-btn">■ Stop Speaking</button>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS STUDIO MODAL ==================== -->
+  <div id="settingsModal" class="modal-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="settingsTitle">MY AI Studio Settings</h2>
+          <p class="modal-subtitle">Customize your face avatar, voice, free AI brain, and appearance.</p>
+        </div>
+        <button id="closeSettingsBtn" class="icon-btn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="avatar" role="tab" aria-selected="true">Avatar Studio</button>
+        <button class="tab-btn" data-tab="voice" role="tab" aria-selected="false">Voice Studio</button>
+        <button class="tab-btn" data-tab="brain" role="tab" aria-selected="false">AI Brain</button>
+        <button class="tab-btn" data-tab="appearance" role="tab" aria-selected="false">Appearance &amp; Data</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- TAB 1: AVATAR STUDIO -->
+        <div class="tab-panel active" data-panel="avatar">
+          <div class="avatar-studio-grid">
+            <div class="avatar-dropzone" id="avatarDropzone">
+              <img id="studioAvatarPreview" src="{{ url_for('static', filename='images/default-humanoid.svg') }}" alt="Avatar preview" />
+              <div class="dropzone-overlay">
+                <p><strong>Drop a photo here</strong> or click to browse</p>
+                <span>PNG, JPG, WEBP, GIF · Max 5 MB · Identity preserved</span>
+              </div>
+              <input id="studioAvatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+            </div>
+
+            <div class="studio-controls">
+              <div class="field-group">
+                <label>Upload Controls</label>
+                <div class="btn-row">
+                  <button id="studioUploadBtn" type="button" class="btn-primary">Upload Photo</button>
+                  <button id="studioRemoveAvatarBtn" type="button" class="btn-secondary">Reset to Default</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="avatarStyleSelect">Avatar Display Style</label>
+                <select id="avatarStyleSelect">
+                  <option value="frame">Humanoid Glass Frame</option>
+                  <option value="orb">Holographic Circular Orb</option>
+                  <option value="portrait">Tall Portrait Card</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="avatarFitYRange">Face Vertical Focus <span id="avatarFitYVal">22%</span></label>
+                <input id="avatarFitYRange" type="range" min="0" max="100" step="1" value="22" />
+              </div>
+
+              <div class="field-group">
+                <label>Preview Avatar States</label>
+                <div class="state-demo-row">
+                  <button type="button" class="demo-state-btn" data-demo-state="idle">Idle</button>
+                  <button type="button" class="demo-state-btn" data-demo-state="listening">Listening</button>
+                  <button type="button" class="demo-state-btn" data-demo-state="thinking">Thinking</button>
+                  <button type="button" class="demo-state-btn" data-demo-state="speaking">Speaking</button>
+                  <button type="button" class="demo-state-btn" data-demo-state="error">Error</button>
+                </div>
+              </div>
+
+              <p class="info-callout">
+                <strong>Identity Integrity:</strong> Your uploaded photo is preserved exactly as-is and stored locally/in your session. MY AI never replaces your image or claims to be any real person shown in a photograph.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: VOICE STUDIO -->
+        <div class="tab-panel" data-panel="voice">
+          <div class="two-col">
+            <div class="field-group">
+              <label for="voiceEngineSelect">Voice Engine (100% Free)</label>
+              <select id="voiceEngineSelect">
+                <option value="edge">Free Neural Voices (edge-tts + browser fallback)</option>
+                <option value="browser">Browser Native Voices (Instant &amp; Offline)</option>
+                <option value="clone">Custom Reference Voice (Free Gradio/HF Cloning Space)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="switch-row">
+                <span>Auto-speak AI responses</span>
+                <input id="autoSpeakToggle" type="checkbox" checked />
+              </label>
+              <label class="switch-row">
+                <span>Show live CC subtitles</span>
+                <input id="showCaptionsToggle" type="checkbox" checked />
+              </label>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field-group">
+              <label for="voiceSpeedRange">Speaking Speed <span id="voiceSpeedVal">1.00×</span></label>
+              <input id="voiceSpeedRange" type="range" min="0.6" max="1.6" step="0.05" value="1.0" />
+            </div>
+            <div class="field-group">
+              <label for="voicePitchRange">Voice Pitch <span id="voicePitchVal">0%</span></label>
+              <input id="voicePitchRange" type="range" min="-20" max="20" step="1" value="0" />
+            </div>
+          </div>
+
+          <div id="edgeVoiceSection">
+            <div class="voice-filters">
+              <select id="voiceGenderFilter" aria-label="Filter by gender">
+                <option value="all">All Genders</option>
+                <option value="female">Female Voices</option>
+                <option value="male">Male Voices</option>
+              </select>
+              <select id="voiceAccentFilter" aria-label="Filter by accent">
+                <option value="all">All Accents</option>
+              </select>
+              <select id="voiceStyleFilter" aria-label="Filter by style">
+                <option value="all">All Styles</option>
+                <option value="soft">Soft &amp; Friendly</option>
+                <option value="deep">Deep &amp; Calm</option>
+                <option value="professional">Professional</option>
+                <option value="warm">Warm &amp; Conversational</option>
+              </select>
+            </div>
+            <div id="neuralVoiceGrid" class="voice-grid"></div>
+          </div>
+
+          <div id="browserVoiceSection" hidden>
+            <div class="field-group">
+              <label for="browserVoiceSelect">Installed Browser / OS Voice</label>
+              <div class="btn-row">
+                <select id="browserVoiceSelect"></select>
+                <button id="previewBrowserVoiceBtn" type="button" class="btn-secondary">Preview</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Consent-based voice reference uploader & recorder -->
+          <div id="voiceCloneSection" class="voice-consent-box">
+            <div class="voice-consent-head">
+              <strong>Consent-Based Reference Voice (Upload WAV/MP3 or Record)</strong>
+              <span class="tag-free">₹0 Open-Source</span>
+            </div>
+            <p>
+              Upload a clean 5–15 second <strong>WAV, MP3, M4A, OGG, WEBM, or FLAC</strong> clip (max 10 MB) — or record one live. Both <code>.mp3</code> and <code>.wav</code> work natively (do not just rename the extension without converting). Free zero-shot cloning runs via the configured Gradio / Hugging Face Space (<code id="cloneSpaceLabel">ResembleAI/Chatterbox-Multilingual-TTS</code>) and automatically falls back to <code>edge-tts</code> if the shared free queue is busy.
+            </p>
+            <label class="consent-check">
+              <input id="voiceConsentCheck" type="checkbox" />
+              <span>I confirm this is my own voice or I have explicit permission from the speaker (no unauthorized impersonation).</span>
+            </label>
+
+            <div id="voiceDropzone" class="voice-dropzone" aria-label="Upload reference audio file">
+              <div class="voice-dropzone-text">
+                <strong>Drop a WAV / MP3 voice clip here</strong> or click to browse
+                <span>Accepted: .wav, .mp3, .m4a, .ogg, .webm, .flac · Max 10 MB</span>
+              </div>
+              <input id="voiceRefInput" type="file" accept=".wav,.mp3,.m4a,.ogg,.webm,.flac,audio/*" hidden />
+            </div>
+
+            <div class="btn-row">
+              <button id="uploadVoiceFileBtn" type="button" class="btn-primary" disabled>Upload WAV / MP3</button>
+              <button id="recordVoiceSampleBtn" type="button" class="btn-secondary" disabled>Record Sample</button>
+              <button id="useClonedVoiceBtn" type="button" class="btn-secondary" hidden>Use Cloned Voice</button>
+              <button id="previewClonedVoiceBtn" type="button" class="btn-secondary" hidden>▶ Test Clone</button>
+              <button id="deleteVoiceSampleBtn" type="button" class="btn-secondary danger-outline" hidden>Remove</button>
+            </div>
+
+            <div id="activeVoiceRefCard" class="active-voice-ref" hidden>
+              <div class="active-voice-ref-meta">
+                <span>Active reference clip:</span>
+                <strong id="activeVoiceRefName">—</strong>
+              </div>
+              <audio id="voiceSamplePlayback" controls></audio>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;margin-top:4px;">
+              <label for="voiceRefTextInput">Optional Reference Transcript <span style="font-weight:400;color:var(--text-muted)">(improves F5-TTS cloning)</span></label>
+              <input id="voiceRefTextInput" type="text" maxlength="600" placeholder="Type what is spoken in the reference clip (optional)..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: AI BRAIN -->
+        <div class="tab-panel" data-panel="brain">
+          <div class="two-col">
+            <div class="field-group">
+              <label for="aiProviderSelect">Preferred Free AI Provider</label>
+              <select id="aiProviderSelect">
+                <option value="auto">Auto Failover (Recommended)</option>
+                <option value="gemini">Google Gemini (Free Tier)</option>
+                <option value="groq">Groq (Free Fast LPU)</option>
+                <option value="openrouter">OpenRouter (:free models)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="responseStyleSelect">Answer Length &amp; Depth</label>
+              <select id="responseStyleSelect">
+                <option value="concise">Concise (Voice-friendly)</option>
+                <option value="balanced">Balanced (Default)</option>
+                <option value="detailed">Detailed (Step-by-step)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="webSearchModeSelect">Free Live Web Search Mode</label>
+            <select id="webSearchModeSelect">
+              <option value="auto">Auto (search current-affairs / live queries)</option>
+              <option value="always">Always search before answering</option>
+              <option value="off">Off (AI model knowledge only)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Configured Server Providers (Keys are never exposed)</label>
+            <div id="providerStatusList" class="provider-status-list"></div>
+          </div>
+
+          <p class="info-callout">
+            <strong>Zero-Budget Transparency:</strong> Free AI providers enforce rate limits (RPM/RPD/TPM) and are not unlimited. Configure 2–3 free keys in your server environment variables so MY AI automatically fails over if one hits a free quota. Free-tier prompts may be used by providers according to their terms.
+          </p>
+        </div>
+
+        <!-- TAB 4: APPEARANCE & DATA -->
+        <div class="tab-panel" data-panel="appearance">
+          <div class="two-col">
+            <div class="field-group">
+              <label for="assistantNameInput">Assistant Display Name</label>
+              <input id="assistantNameInput" type="text" maxlength="32" value="MY AI" />
+            </div>
+            <div class="field-group">
+              <label for="themeSelect">Color Theme</label>
+              <select id="themeSelect">
+                <option value="dark">Dark Holographic (Default)</option>
+                <option value="light">Light Futuristic</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="switch-row">
+              <span>Reduced motion (accessibility)</span>
+              <input id="reducedMotionToggle" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label>Conversation Data Management</label>
+            <div class="btn-row">
+              <button id="exportDataBtn" type="button" class="btn-secondary">Export All Chats (JSON)</button>
+              <button id="clearAllModalBtn" type="button" class="btn-secondary danger-outline">Delete All Conversations</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="settingsSaveStatus" class="save-status">All changes save automatically.</span>
+        <button id="doneSettingsBtn" type="button" class="btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modular Client Scripts -->
+  <script src="{{ url_for('static', filename='js/markdown.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/avatar.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

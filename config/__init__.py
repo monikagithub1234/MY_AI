@@ -1,0 +1,1 @@
+"""MY AI configuration package."""

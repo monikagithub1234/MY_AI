@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none">
+  <defs>
+    <radialGradient id="bgAura" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#0b1b3a" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#040b18"/>
+    </radialGradient>
+    <linearGradient id="shellGrad" x1="120" y1="60" x2="280" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef6ff"/>
+      <stop offset="48%" stop-color="#cbdcf2"/>
+      <stop offset="100%" stop-color="#8ba6cb"/>
+    </linearGradient>
+    <linearGradient id="visorGrad" x1="130" y1="125" x2="270" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f2547"/>
+      <stop offset="100%" stop-color="#071226"/>
+    </linearGradient>
+    <linearGradient id="cyanNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="460" fill="url(#bgAura)"/>
+
+  <!-- Subtle holographic grid arcs -->
+  <circle cx="200" cy="205" r="158" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="6 10"/>
+  <circle cx="200" cy="205" r="184" stroke="#818cf8" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Shoulders & Neck -->
+  <path d="M98 460C106 368 142 324 200 324C258 324 294 368 302 460Z" fill="url(#shellGrad)"/>
+  <path d="M126 460C133 386 156 346 200 346C244 346 267 386 274 460Z" fill="#0b1f3e" opacity="0.22"/>
+  <path d="M170 286H230L238 338C225 346 175 346 162 338L170 286Z" fill="#172c4d"/>
+  <path d="M176 294H224M174 308H226M172 322H228" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Chest neural core -->
+  <circle cx="200" cy="396" r="40" fill="url(#coreGlow)"/>
+  <circle cx="200" cy="396" r="19" fill="#081a36" stroke="url(#cyanNeon)" stroke-width="2.5"/>
+  <circle cx="200" cy="396" r="8" fill="#67e8f9"/>
+
+  <!-- Ear pods -->
+  <rect x="97" y="160" width="24" height="68" rx="12" fill="url(#shellGrad)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="104" y="176" width="8" height="36" rx="4" fill="#38bdf8"/>
+  <rect x="279" y="160" width="24" height="68" rx="12" fill="url(#shellGrad)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="288" y="176" width="8" height="36" rx="4" fill="#38bdf8"/>
+
+  <!-- Head silhouette -->
+  <path d="M114 176C114 106 151 64 200 64C249 64 286 106 286 176V208C286 266 248 308 200 308C152 308 114 266 114 208V176Z" fill="url(#shellGrad)"/>
+  <path d="M126 172C126 116 157 78 200 78C243 78 274 116 274 172V188C274 208 260 220 242 220H158C140 220 126 208 126 188V172Z" fill="url(#visorGrad)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Forehead reflection -->
+  <path d="M150 112C168 96 232 96 250 112" stroke="#bae6fd" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Expressive glowing eyes -->
+  <g>
+    <ellipse cx="164" cy="172" rx="17" ry="12" fill="#0ea5e9" opacity="0.22"/>
+    <ellipse cx="236" cy="172" rx="17" ry="12" fill="#0ea5e9" opacity="0.22"/>
+    <path d="M149 175C155 161 173 161 179 175" stroke="#67e8f9" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M221 175C227 161 245 161 251 175" stroke="#67e8f9" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle sculpted nose bridge & friendly mouth -->
+  <path d="M196 232L200 244L204 232" stroke="#64748b" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M174 264C185 276 215 276 226 264" stroke="#0ea5e9" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"/>
+  <path d="M178 265C187 273 213 273 222 265" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Shoulder glow lines -->
+  <path d="M132 372C150 358 172 350 198 350" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M268 372C250 358 228 350 202 350" stroke="#818cf8" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
