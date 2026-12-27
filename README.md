@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://my-ai-vcji.onrender.com/"><strong>🌐 LIVE DEMO</strong></a>
   &nbsp; | &nbsp;
-  <a href="https://github.com/monikagithub1234">GitHub</a>
+  <a href="https://github.com/monikagithub1234/MY_AI">GitHub</a>
   &nbsp; | &nbsp;
   <a href="https://linkedin.com/in/monika-priya-nagam">LinkedIn</a>
 </p>
@@ -269,6 +269,7 @@ The application can also be configured for Docker-based deployment on Hugging Fa
 <img width="1920" height="953" alt="{A0156A9E-588C-4CF2-9A10-029EF5ECCC4F}" src="https://github.com/user-attachments/assets/04bc38da-2347-49d0-8f6f-b8fb36871612" />
 <img width="1098" height="821" alt="{F6DCB2A0-5824-40D8-B160-D4D4661ABB75}" src="https://github.com/user-attachments/assets/8e8ea09c-a881-46f6-b1b5-e4d086275041" />
 <img width="1920" height="926" alt="{992966F2-2CB7-4CCE-974D-50439E7FDCA3}" src="https://github.com/user-attachments/assets/13d17783-d221-4d18-a902-9ea260132dd7" />
+<img width="1920" height="913" alt="{1B61692F-2B54-47ED-B434-34CF759AF0C4}" src="https://github.com/user-attachments/assets/69ee1c0a-1580-42e8-a87d-a70c267e7946" />
 
 ## 🔒 Security & Privacy
 
